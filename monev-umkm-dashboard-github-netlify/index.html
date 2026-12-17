@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Monev UMKM Naik Kelas 2026 — Kota Depok</title>
+  <meta name="description" content="Dashboard evaluasi interaktif 525 UMKM binaan Dinas Koperasi dan Usaha Mikro Kota Depok 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Dashboard Monev UMKM Naik Kelas 2026</h1>
+          <p class="brand-subtitle">Dinas Koperasi dan Usaha Mikro Kota Depok &bull; Data Bersih &amp; Terverifikasi</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigasi Dashboard">
+        <button class="nav-btn active" type="button" data-view="overview">Ringkasan Eksekutif</button>
+        <button class="nav-btn" type="button" data-view="analytics">Analitik Mendalam</button>
+        <button class="nav-btn" type="button" data-view="explorer">Eksplorasi Data</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Global Filter Bar -->
+    <section class="filter-bar" aria-label="Filter Data Global">
+      <div class="filter-group">
+        <label for="filter-kec">Kecamatan</label>
+        <select id="filter-kec" class="filter-select">
+          <option value="ALL">Semua Kecamatan (8)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-kat">Kategori Usaha</label>
+        <select id="filter-kat" class="filter-select">
+          <option value="ALL">Semua Kategori (6)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-unggulan">Produk Unggulan</label>
+        <select id="filter-unggulan" class="filter-select">
+          <option value="ALL">Semua Status</option>
+          <option value="1">Produk Unggulan</option>
+          <option value="0">Belum Unggulan</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-tahun">Tahun Program</label>
+        <select id="filter-tahun" class="filter-select">
+          <option value="ALL">Semua Tahun</option>
+        </select>
+      </div>
+      <div class="filter-meta">
+        <span id="sample-pill" class="sample-pill tabular">525 dari 525 UMKM</span>
+        <button id="btn-reset" class="btn" type="button">Reset Filter</button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: RINGKASAN EKSEKUTIF -->
+    <section id="view-overview" class="view-panel active">
+      <div id="kpi-grid" class="kpi-grid"></div>
+
+      <div class="grid-asymmetric">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tren Kinerja Keuangan &amp; Tenaga Kerja (2023&ndash;2025)</h2>
+            <span class="card-desc">Nilai nominal dalam Rupiah</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tahun</th>
+                  <th class="num">Omzet (M Rp)</th>
+                  <th class="num">Aset (M Rp)</th>
+                  <th class="num">Med. Omzet (Jt)</th>
+                  <th class="num">TK</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-trend"></tbody>
+            </table>
+          </div>
+          <div id="insight-callout" class="callout"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Total Omzet vs Total Aset (Miliar Rp)</h2>
+            <span class="card-desc">Perbandingan tahunan terfilter</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-trend"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-asymmetric">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Sebaran &amp; Kinerja UMKM per Kecamatan</h2>
+            <span class="card-desc">Klik baris untuk menyaring kecamatan</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kecamatan</th>
+                  <th class="num">UMKM</th>
+                  <th class="num">% Naik</th>
+                  <th class="num">Unggulan</th>
+                  <th class="num">Omzet 2025 (Jt)</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-kec"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Jumlah Responden UMKM per Kecamatan</h2>
+            <span class="card-desc">Klik batang grafik untuk filter cepat</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-kec"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Cakupan Legalitas &amp; Perizinan UMKM</h2>
+            <span class="card-desc">Jumlah kepemilikan aktif</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-izin"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Saluran Akses Penjualan Saat Ini</h2>
+            <span class="card-desc">Multi-pilihan per UMKM</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-jual"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="methodology-box">
+        <h3>Catatan Metodologi &amp; Kualitas Data</h3>
+        <p style="margin:0;">
+          Data berasal dari hasil monitoring dan evaluasi Dinas Koperasi dan Usaha Mikro Kota Depok tahun 2026 (525 responden).
+          Variasi penulisan jenis usaha telah distandardisasi ke 6 kategori, sementara 5 entri teks ambigu/rentang pada kolom Omzet 2026
+          dibiarkan kosong agar tidak mendistorsi rata-rata. Karena terdapat beberapa usaha berskala besar (&gt; Rp 1 miliar), angka
+          <strong>Median</strong> ditampilkan berdampingan dengan total untuk menggambarkan performa UMKM tipikal.
+          Demi privasi publikasi web, nama pemilik usaha tidak ditampilkan.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANALITIK MENDALAM -->
+    <section id="view-analytics" class="view-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Distribusi Kategori Usaha (Terstandarisasi)</h2>
+            <span class="card-desc">Porsi responden &amp; nilai omzet 2025</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori Usaha</th>
+                  <th class="num">Jumlah</th>
+                  <th class="num">Porsi</th>
+                  <th class="num">Omzet 2025 (Jt)</th>
+                  <th class="num">Unggulan</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-kat"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Pembinaan Paling Berpengaruh</h2>
+            <span class="card-desc">Topik pelatihan yang paling berdampak</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-bina"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Sumber Penambahan Modal</h2>
+            <span class="card-desc">Multi-pilihan per UMKM</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-modal"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tujuan Penggunaan Tambahan Modal</h2>
+            <span class="card-desc">Prioritas belanja produktif</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-guna"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <h2 class="card-title">Rincian Cakupan Legalitas &amp; Prioritas Pendampingan</h2>
+          <span class="card-desc">Status otomatis berdasarkan tingkat adopsi izin</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis Izin / Sertifikasi</th>
+                <th class="num">Memiliki</th>
+                <th class="num">% Cakupan</th>
+                <th class="num">Belum</th>
+                <th class="center">Prioritas</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-izin"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Progres Monitoring per Petugas Monev</h2>
+          <span class="card-desc">Kelengkapan foto produk &amp; foto monev</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Petugas Monev</th>
+                <th class="num">UMKM</th>
+                <th class="num">Foto Produk</th>
+                <th class="num">Foto Monev</th>
+                <th class="num">Unggulan</th>
+                <th>% Lengkap Foto</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-petugas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EKSPLORASI DATA -->
+    <section id="view-explorer" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Daftar &amp; Pencarian Data UMKM</h2>
+          <span class="card-desc">Klik baris untuk melihat profil lengkap usaha</span>
+        </div>
+
+        <div class="explorer-toolbar">
+          <input id="search-input" class="search-input" type="search" placeholder="Cari nama usaha, kelurahan, kecamatan, atau petugas...">
+          <button id="btn-export-csv" class="btn btn-primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Ekspor CSV Terfilter
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num sortable" data-sort="id">No</th>
+                <th class="sortable" data-sort="usaha">Nama Usaha</th>
+                <th class="sortable" data-sort="kategori">Kategori</th>
+                <th class="sortable" data-sort="kec">Kecamatan</th>
+                <th class="num sortable" data-sort="o25">Omzet 2025</th>
+                <th class="num sortable" data-sort="a25">Aset 2025</th>
+                <th class="num sortable" data-sort="tk26">TK 2026</th>
+                <th class="center">Unggulan</th>
+                <th class="center">NIB</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-explorer"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="page-info" class="tabular"></span>
+          <div class="pagination-controls">
+            <button id="btn-prev" class="btn btn-sm" type="button">Sebelumnya</button>
+            <span id="page-num" class="tabular" style="padding:0 6px;font-weight:600;"></span>
+            <button id="btn-next" class="btn btn-sm" type="button">Berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Dinas Koperasi dan Usaha Mikro Kota Depok &bull; Monev UMKM Naik Kelas 2026</span>
+    <span>Siap dijalankan melalui GitHub &amp; Netlify</span>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title" class="modal-title">Detail UMKM</h3>
+          <p id="modal-sub" class="modal-sub"></p>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
